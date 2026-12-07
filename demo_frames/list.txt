@@ -1,0 +1,13 @@
+file '/home/hatch/workspace/zero-cost-contests/longtail-sentinel/demo_frames/s0.png'
+duration 8
+file '/home/hatch/workspace/zero-cost-contests/longtail-sentinel/demo_frames/s1.png'
+duration 14
+file '/home/hatch/workspace/zero-cost-contests/longtail-sentinel/demo_frames/s2.png'
+duration 10
+file '/home/hatch/workspace/zero-cost-contests/longtail-sentinel/demo_frames/s3.png'
+duration 16
+file '/home/hatch/workspace/zero-cost-contests/longtail-sentinel/demo_frames/s4.png'
+duration 12
+file '/home/hatch/workspace/zero-cost-contests/longtail-sentinel/demo_frames/s5.png'
+duration 12
+file '/home/hatch/workspace/zero-cost-contests/longtail-sentinel/demo_frames/s5.png'
