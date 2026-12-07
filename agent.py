@@ -91,7 +91,18 @@ def run_cycle():
               "top_scored": scored[:10], "decisions": decisions,
               "positions": {k: {"entry": v["entry"], "mark": v["mark"], "stop": v["stop"],
                                 "qty": v["qty"]} for k, v in state["positions"].items()}}
-    report["hash"] = hashlib.sha256(json.dumps(report, sort_keys=True).encode()).hexdigest()
+    prev = ""
+    if os.path.exists("decisions.jsonl"):
+        lines = open("decisions.jsonl").read().strip().splitlines()
+        if lines:
+            prev = json.loads(lines[-1]).get("hash", "")
+    report["prev_hash"] = prev
+    report["hash"] = hashlib.sha256((prev + json.dumps(report, sort_keys=True)).encode()).hexdigest()
+    try:
+        import solana
+        report["devnet_anchor"] = solana.anchor_hash(report["hash"])
+    except Exception as e:
+        report["devnet_anchor"] = f"pending (faucet unavailable): {type(e).__name__}"
     with open("decisions.jsonl", "a") as f:
         f.write(json.dumps(report) + "\n")
     return report

@@ -15,7 +15,7 @@ CoinGecko **Long Tail** hackathon (AI Agents track).
 3. **Act (paper)** — opens paper positions sized by ATR risk (2% of equity at
    a 2xATR stop, trailing), exits on stop or trend break. No real funds.
 4. **Verify on Solana** — token mints are checked against Solana mainnet RPC
-   (decimals, supply, mint/freeze authority), and each decision report's
+   (decimals, supply, mint/freeze authority), and each decision report is hash-chained to the previous one (tamper-evident); when devnet faucet SOL is available the hash is also anchored in a Solana devnet Memo transaction.
    SHA-256 hash is anchored in a Solana devnet Memo transaction, so the
    decision trail is tamper-evident.
 5. **Report** — a static dashboard (`report.py`) renders the equity curve,
