@@ -59,3 +59,21 @@ works without a key at lower rate limits.
 - Mainnet RPC reads verify every traded token's mint on-chain.
 - Devnet Memo transactions anchor decision-report hashes (free; devnet SOL
   from the faucet, no real funds anywhere in the system).
+
+## Screenshots
+
+![Agent cycle](docs/screenshots/s0.png)
+![Scored universe](docs/screenshots/s1.png)
+![Trend confirmation](docs/screenshots/s2.png)
+![Decision report](docs/screenshots/s3.png)
+
+## Data attribution
+
+Market data provided by [CoinGecko](https://www.coingecko.com). This project
+was built during the Superteam x CoinGecko Long Tail hackathon (December 2026);
+all code in this repository was written for the hackathon.
+
+## Environment
+
+Copy `.env.example` to `.env` and set `COINGECKO_API_KEY` if you have an
+Analyst plan key. No key is required to run against the public API.
